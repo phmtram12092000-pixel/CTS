@@ -1,0 +1,81 @@
+:root {
+  --bg: #0b1020;
+  --surface: #131b33;
+  --text: #eef2ff;
+  --muted: #a5b4fc;
+  --accent: #38bdf8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.hero {
+  padding: 24px 6% 72px;
+  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.22), transparent 55%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto 56px;
+}
+
+.brand { color: var(--text); font-weight: 800; letter-spacing: 0.08em; text-decoration: none; }
+.links { display: flex; gap: 20px; align-items: center; }
+.links a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+.links a:hover, .brand:hover { color: var(--accent); }
+
+.hero-content { max-width: 720px; margin: 0 auto; text-align: center; }
+.tag { color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; margin-bottom: 16px; }
+.sub { color: var(--muted); margin-bottom: 28px; }
+
+.btn, .btn-sm {
+  display: inline-block;
+  background: var(--accent);
+  color: #061220;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+.btn:hover, .btn-sm:hover { color: #061220; filter: brightness(1.1); transform: translateY(-2px); }
+.btn { padding: 14px 24px; }
+.btn-sm { padding: 8px 14px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 56px 6%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+.card, .timeline, .cta-box {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.card h2 { font-size: 1.2rem; margin-bottom: 8px; }
+.card p, .timeline li, .cta-box p { color: var(--muted); }
+.timeline { margin-top: 28px; }
+.timeline h2 { margin-bottom: 12px; }
+.timeline ul { padding-left: 20px; }
+.timeline strong { color: var(--text); }
+.cta-box { margin-top: 28px; text-align: center; }
+.cta-box p { margin: 10px 0 20px; }
+
+@media (max-width: 560px) {
+  .nav { align-items: flex-start; gap: 20px; }
+  .links { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  .links a:not(.btn-sm) { display: none; }
+  .hero { padding-bottom: 56px; }
+}
